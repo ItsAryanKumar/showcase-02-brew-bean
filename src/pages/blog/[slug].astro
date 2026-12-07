@@ -1,0 +1,20 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { posts } from '@/assets/data/blog';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+
+<Layout title={post.title} description={post.excerpt} keywords="coffee, brewing, Brew & Bean">
+  <article class="mx-auto max-w-3xl px-4 pt-28 pb-16 sm:px-6">
+    <p class="text-sm font-semibold uppercase tracking-wide text-primary">{post.category} · {post.date} · By {post.author}</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight">{post.title}</h1>
+    <p class="mt-4 text-lg text-muted-foreground">{post.excerpt}</p>
+    <img src={post.image} alt={post.title} class="mt-8 aspect-[16/9] w-full rounded-lg object-cover" />
+    <div class="prose dark:prose-invert mt-8 max-w-none" set:html={post.body} />
+    <p class="mt-10"><a href="/blog" class="font-medium text-primary hover:underline">← All stories</a> <a href="/menu" class="ml-6 font-medium text-primary hover:underline">See the menu →</a></p>
+  </article>
+</Layout>

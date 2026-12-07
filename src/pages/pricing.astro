@@ -1,0 +1,38 @@
+---
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout
+  title="Pricing — Brew & Bean"
+  description="For regulars and home brewers — pause or cancel anytime."
+  keywords="coffee, cafe, Bandra West, Mumbai, Brew & Bean"
+>
+<section class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6">
+  <p class="text-sm font-semibold uppercase tracking-wide text-primary">Pricing</p>
+  <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Coffee club & workshop plans</h1>
+  <p class="mt-4 max-w-2xl text-lg text-muted-foreground">For regulars and home brewers — pause or cancel anytime.</p>
+</section>
+<section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6"><div class="flex gap-2 justify-center mb-8" id="billing-toggle"><button type="button" data-billing="monthly" class="bill-btn inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Monthly</button><button type="button" data-billing="yearly" class="bill-btn inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium hover:bg-accent">Yearly <span class="ml-1 text-xs">(2 months free)</span></button></div><div class="grid gap-6 lg:grid-cols-3"><article class="relative rounded-lg border bg-card p-6 shadow-sm "><h3 class="text-lg font-bold">Regular</h3><p class="text-sm text-muted-foreground">For the daily coffee drinker</p><p class="mt-4"><span class="text-4xl font-bold" data-price data-monthly="₹1,499" data-yearly="₹14,990">₹1,499</span> <span class="text-muted-foreground" data-period data-monthly="per month" data-yearly="per year">per month</span></p><ul class="mt-6 flex-1 space-y-3"><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>10 any-size coffees a month</li><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>Free oat / almond milk upgrades</li><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>10% off beans & brewing gear</li><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>Member-only tasting evenings</li></ul><a href="/contact" class="mt-8 inline-flex w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Join the club</a></article><article class="relative rounded-lg border bg-card p-6 shadow-sm ring-2 ring-primary"><span class="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">Most popular</span><h3 class="text-lg font-bold">Enthusiast</h3><p class="text-sm text-muted-foreground">For the home brewer</p><p class="mt-4"><span class="text-4xl font-bold" data-price data-monthly="₹2,499" data-yearly="₹24,990">₹2,499</span> <span class="text-muted-foreground" data-period data-monthly="per month" data-yearly="per year">per month</span></p><ul class="mt-6 flex-1 space-y-3"><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>20 any-size coffees a month</li><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>500 g beans delivered monthly</li><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>Free Saturday workshop every month</li><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>20% off beans & brewing gear</li><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>First taste of new origins</li></ul><a href="/contact" class="mt-8 inline-flex w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Join the club</a></article><article class="relative rounded-lg border bg-card p-6 shadow-sm "><h3 class="text-lg font-bold">Connoisseur</h3><p class="text-sm text-muted-foreground">For the serious coffee lover</p><p class="mt-4"><span class="text-4xl font-bold" data-price data-monthly="₹3,999" data-yearly="₹39,990">₹3,999</span> <span class="text-muted-foreground" data-period data-monthly="per month" data-yearly="per year">per month</span></p><ul class="mt-6 flex-1 space-y-3"><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>Unlimited filter coffee</li><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>1 kg rare-origin beans monthly</li><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>Monthly cupping with the roaster</li><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>25% off everything, always</li><li class="flex gap-2 text-sm"><span class="text-primary">✓</span>Guest passes for two friends</li></ul><a href="/contact" class="mt-8 inline-flex w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Join the club</a></article></div><p class="mt-8 text-center text-sm text-muted-foreground">Pause or cancel anytime. Every membership includes priority booking and a birthday treat — a free pastry on us.</p></section><script>
+  (function () {
+    function setBilling(mode) {
+      document.querySelectorAll('[data-price]').forEach(function (el) {
+        el.textContent = mode === 'monthly' ? el.dataset.monthly : el.dataset.yearly;
+      });
+      document.querySelectorAll('[data-period]').forEach(function (el) {
+        el.textContent = mode === 'monthly' ? el.dataset.monthly : el.dataset.yearly;
+      });
+      document.querySelectorAll('.bill-btn').forEach(function (b) {
+        var on = b.dataset.billing === mode;
+        b.classList.toggle('bg-primary', on);
+        b.classList.toggle('text-primary-foreground', on);
+        b.classList.toggle('border', !on);
+        b.classList.toggle('bg-background', !on);
+      });
+    }
+    document.getElementById('billing-toggle').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-billing]'); if (!b) return;
+      setBilling(b.dataset.billing);
+    });
+  })();
+</script>
+</Layout>

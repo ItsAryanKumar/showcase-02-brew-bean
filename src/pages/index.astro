@@ -1,0 +1,53 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import HeroSectionPage from '@/components/blocks/hero-section/hero-section'
+import PopularDishes from '@/components/blocks/popular-dishes/popular-dishes'
+import AboutUs from '@/components/blocks/about-us-section/about-us-page'
+import Testimonials from '@/components/blocks/testimonials-section/testimonials-section'
+import NewItems from '@/components/blocks/new-items-section/new-items'
+import ContactUs from '@/components/blocks/contact-us-section/contact-us-page'
+import Offers from '@/components/blocks/offers-section/offers-section'
+
+import { menudata } from '@/assets/data/hero'
+import { popularDishes } from '@/assets/data/popular-dishes'
+import { stats } from '@/assets/data/about-us'
+import { testimonials } from '@/assets/data/testimonials'
+import { newItems } from '@/assets/data/new-items'
+import { contactInfo } from '@/assets/data/contact-us'
+import { GalleryImage } from '@/assets/data/offers'
+
+// Page-specific SEO configuration
+const pageTitle = 'Brew & Bean — Artisan Coffee Cafe in Bandra West, Mumbai'
+const pageDescription =
+  'Single-origin beans roasted in-house every morning, slow-brewed filter coffee, fresh pastries at 8 AM and a sunny corner to work or unwind in Bandra West, Mumbai.'
+const pageKeywords = 'coffee, cafe, Bandra West, Mumbai, artisan coffee, specialty coffee, pour over, cold brew'
+
+// Structured data for better SEO
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Brew & Bean — Artisan Coffee Cafe',
+  description: pageDescription,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD'
+  },
+  author: {
+    '@type': 'Organization',
+    name: 'Brew & Bean'
+  }
+}
+---
+
+<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords} schema={schema}>
+  <HeroSectionPage menudata={menudata} client:load />
+  <PopularDishes popularDishes={popularDishes} client:load />
+  <AboutUs stats={stats} />
+  <Testimonials testimonials={testimonials} client:load />
+  <NewItems newItems={newItems} />
+  <ContactUs contactInfo={contactInfo} />
+  <Offers galleryImage={GalleryImage} />
+</Layout>

@@ -1,0 +1,26 @@
+---
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout
+  title="Contact — Brew & Bean"
+  description="Contact Brew & Bean, Bandra West."
+  keywords="coffee, cafe, Bandra West, Mumbai, Brew & Bean"
+>
+<section class="mx-auto max-w-7xl px-4 pt-28 pb-8 sm:px-6">
+  <p class="text-sm font-semibold uppercase tracking-wide text-primary">Contact</p>
+  <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">We would love to hear from you</h1>
+  <p class="mt-4 max-w-2xl text-lg text-muted-foreground">Find us at 21, Waterfield Road, Bandra West, Mumbai 400050. Mon–Fri 7:30 AM–10:00 PM · Sat–Sun 8:00 AM–11:00 PM.</p>
+</section>
+<section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6"><div class="grid gap-8 lg:grid-cols-2"><div class="space-y-4"><div class="rounded-lg border bg-card p-5 shadow-sm"><h3 class="font-bold">Phone</h3><p><a href="tel:+912248901122" class="text-primary hover:underline">+91 22 4890 1122</a></p></div><div class="rounded-lg border bg-card p-5 shadow-sm"><h3 class="font-bold">Email</h3><p><a href="mailto:hello@brewandbean.cafe" class="text-primary hover:underline">hello@brewandbean.cafe</a></p></div><div class="rounded-lg border bg-card p-5 shadow-sm"><h3 class="font-bold">Address</h3><p>21, Waterfield Road, Bandra West, Mumbai 400050</p></div><div class="rounded-lg border bg-card p-5 shadow-sm"><h3 class="font-bold">Opening hours</h3><p>Mon–Fri 7:30 AM–10:00 PM · Sat–Sun 8:00 AM–11:00 PM</p><p class="mt-2 text-sm text-muted-foreground">Our pavement terrace seats 12 and is dog-friendly — water bowls and dog biscuits behind the counter.</p></div></div><form id="contact-form" class="rounded-lg border bg-card p-6 shadow-sm h-fit"><h3 class="text-xl font-bold">Send a message</h3><label class="mt-4 block"><span class="text-sm font-medium">Name *</span><input required name="name" class="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" /></label><label class="mt-3 block"><span class="text-sm font-medium">Email *</span><input required name="email" type="email" class="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" /></label><label class="mt-3 block"><span class="text-sm font-medium">Message *</span><textarea required name="message" rows="4" class="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"></textarea></label><button type="submit" class="mt-5 inline-flex w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Send message</button></form><div id="contact-success" class="hidden rounded-lg border border-green-300 bg-green-50 dark:bg-green-950 dark:border-green-800 p-6 text-center h-fit"><p class="text-2xl">✓</p><p class="font-bold text-lg">Message sent!</p><p class="text-sm text-muted-foreground mt-1">Thank you for writing to us. We reply within one working day.</p></div></div></section><script>
+  (function () {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      form.classList.add('hidden');
+      document.getElementById('contact-success').classList.remove('hidden');
+    });
+  })();
+</script>
+</Layout>

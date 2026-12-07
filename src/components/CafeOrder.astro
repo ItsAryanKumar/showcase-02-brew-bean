@@ -1,0 +1,117 @@
+---
+/* Menu filter + order/cart with success state. Data injected at build time. */
+const MENU = [{"name": "Espresso", "desc": "Double shot, Chikmagalur single origin", "price": 160, "cat": "Coffee"}, {"name": "Americano", "desc": "Double shot, hot water, clean finish", "price": 180, "cat": "Coffee"}, {"name": "Cappuccino", "desc": "Espresso, steamed milk, thick foam, cocoa dust", "price": 220, "cat": "Coffee"}, {"name": "Flat White", "desc": "Double ristretto, velvety microfoam", "price": 240, "cat": "Coffee"}, {"name": "Café Latte", "desc": "Espresso, steamed milk, light foam", "price": 240, "cat": "Coffee"}, {"name": "Mocha", "desc": "Espresso, Belgian chocolate, steamed milk", "price": 280, "cat": "Coffee"}, {"name": "Spanish Latte", "desc": "Condensed milk, double shot, silky sweet", "price": 290, "cat": "Coffee"}, {"name": "V60 Pour-Over", "desc": "Single origin of the day, brewed to order", "price": 260, "cat": "Coffee"}, {"name": "Chemex (for two)", "desc": "Clean, bright cup — serves two", "price": 420, "cat": "Coffee"}, {"name": "Aeropress", "desc": "Rich and smooth, your choice of origin", "price": 250, "cat": "Coffee"}, {"name": "French Press", "desc": "Full immersion, heavy body", "price": 230, "cat": "Coffee"}, {"name": "Cold Brew (18-hour)", "desc": "Steeped 18 hours, served over ice", "price": 280, "cat": "Coffee"}, {"name": "South Indian Filter Coffee", "desc": "Peaberry blend, frothed davara-tumbler style", "price": 150, "cat": "Coffee"}, {"name": "Butter Croissant", "desc": "Baked at 8 AM, French butter, 27 layers", "price": 180, "cat": "Food"}, {"name": "Cardamom Bun", "desc": "Swedish-style, green cardamom, pearl sugar", "price": 210, "cat": "Food"}, {"name": "Cinnamon Roll", "desc": "Brown butter glaze, toasted pecans", "price": 230, "cat": "Food"}, {"name": "Sourdough Toast & Eggs", "desc": "House sourdough, two eggs any style, herbs", "price": 320, "cat": "Food"}, {"name": "Avocado Toast", "desc": "Sourdough, smashed avocado, chilli oil, seeds", "price": 340, "cat": "Food"}, {"name": "Pesto Paneer Sandwich", "desc": "Grilled sourdough, basil pesto, paneer, tomato", "price": 310, "cat": "Food"}, {"name": "Banana Walnut Loaf", "desc": "Toasted, salted butter", "price": 190, "cat": "Food"}];
+const cats = ['All', 'Coffee', 'Food'];
+---
+<div>
+  <div class="flex flex-wrap gap-2 justify-center mb-6" id="cafe-filters">
+    {cats.map((c) => (
+      <button type="button" data-cat={c} class="cafe-filter inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium hover:bg-accent">{c}</button>
+    ))}
+  </div>
+  <div class="grid gap-8 lg:grid-cols-3 items-start">
+    <div id="cafe-menu" class="grid gap-4 sm:grid-cols-2 lg:col-span-2"></div>
+    <aside class="rounded-lg border bg-card p-5 shadow-sm lg:sticky lg:top-24">
+      <h3 class="text-xl font-bold">Your order</h3>
+      <p class="text-sm text-muted-foreground mb-4">Pickup at the counter, or dine in — tell us at the till.</p>
+      <div id="cafe-cart-empty" class="text-muted-foreground text-sm py-4">Your cart is empty. Add something delicious.</div>
+      <ul id="cafe-cart" class="space-y-3"></ul>
+      <div class="border-t mt-4 pt-4 flex justify-between font-bold">
+        <span>Total</span><span id="cafe-total">₹0</span>
+      </div>
+      <label class="block mt-4"><span class="block text-sm font-medium mb-1">Your name *</span>
+        <input id="cafe-name" type="text" placeholder="e.g. Arjun Mehta" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" /></label>
+      <label class="block mt-3"><span class="block text-sm font-medium mb-1">Pickup time</span>
+        <select id="cafe-time" class="w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
+          <option>As soon as possible (~15 min)</option><option>In 30 minutes</option><option>In 1 hour</option><option>Tomorrow 8:00 AM</option>
+        </select></label>
+      <button id="cafe-place" type="button" class="mt-4 inline-flex w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Place order</button>
+      <p id="cafe-error" class="hidden text-sm text-destructive mt-2">Add at least one item and tell us your name.</p>
+      <div id="cafe-success" class="hidden mt-4 rounded-md border border-green-300 bg-green-50 dark:bg-green-950 dark:border-green-800 p-4 text-center">
+        <p class="text-2xl">✓</p>
+        <p class="font-bold">Order confirmed!</p>
+        <p class="text-sm mt-1">Order <strong id="cafe-order-no"></strong> · <span id="cafe-order-total"></span></p>
+        <p class="text-sm text-muted-foreground mt-1">We will have it ready at the counter. Pay at pickup.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+<script define:vars={{ MENU }}>
+  (function () {
+    var menuEl = document.getElementById('cafe-menu');
+    var cart = {};
+    function money(n) { return '₹' + n.toLocaleString('en-IN'); }
+    function renderMenu(cat) {
+      menuEl.innerHTML = '';
+      MENU.filter(function (m) { return cat === 'All' || m.cat === cat; }).forEach(function (m) {
+        var card = document.createElement('div');
+        card.className = 'rounded-lg border bg-card p-4 shadow-sm flex flex-col';
+        card.innerHTML = '<span class="text-xs font-semibold uppercase tracking-wide text-primary">' + m.cat + '</span>' +
+          '<h4 class="font-bold mt-1">' + m.name + '</h4>' +
+          '<p class="text-sm text-muted-foreground flex-1">' + m.desc + '</p>' +
+          '<div class="flex items-center justify-between mt-3"><span class="font-bold">' + money(m.price) + '</span>' +
+          '<button type="button" class="inline-flex items-center justify-center rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-accent" data-add="' + m.name + '">Add +</button></div>';
+        menuEl.appendChild(card);
+      });
+    }
+    function renderCart() {
+      var ul = document.getElementById('cafe-cart');
+      var empty = document.getElementById('cafe-cart-empty');
+      ul.innerHTML = '';
+      var total = 0, count = 0;
+      Object.keys(cart).forEach(function (name) {
+        var item = MENU.find(function (m) { return m.name === name; });
+        var qty = cart[name];
+        total += item.price * qty; count += qty;
+        var li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 text-sm';
+        li.innerHTML = '<span><strong>' + name + '</strong><br/><span class="text-muted-foreground">' + money(item.price) + ' each</span></span>' +
+          '<span class="flex items-center gap-2"><button type="button" class="px-2 py-0.5 rounded border" data-dec="' + name + '">−</button>' +
+          '<strong>' + qty + '</strong>' +
+          '<button type="button" class="px-2 py-0.5 rounded border" data-inc="' + name + '">+</button></span>' +
+          '<strong>' + money(item.price * qty) + '</strong>';
+        ul.appendChild(li);
+      });
+      empty.classList.toggle('hidden', count > 0);
+      document.getElementById('cafe-total').textContent = money(total);
+      return total;
+    }
+    function markActive(btn) {
+      document.querySelectorAll('.cafe-filter').forEach(function (x) {
+        x.classList.remove('bg-primary', 'text-primary-foreground');
+        x.classList.add('border', 'bg-background');
+      });
+      btn.classList.add('bg-primary', 'text-primary-foreground');
+      btn.classList.remove('border', 'bg-background');
+    }
+    renderMenu('All'); renderCart();
+    markActive(document.querySelectorAll('.cafe-filter')[0]);
+    document.getElementById('cafe-filters').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cat]'); if (!b) return;
+      markActive(b); renderMenu(b.dataset.cat);
+    });
+    menuEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-add]'); if (!b) return;
+      cart[b.dataset.add] = (cart[b.dataset.add] || 0) + 1; renderCart();
+    });
+    document.getElementById('cafe-cart').addEventListener('click', function (e) {
+      var inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+      if (inc) { cart[inc.dataset.inc]++; }
+      if (dec) { cart[dec.dataset.dec]--; if (cart[dec.dataset.dec] <= 0) delete cart[dec.dataset.dec]; }
+      renderCart();
+    });
+    document.getElementById('cafe-place').addEventListener('click', function () {
+      var total = renderCart();
+      var name = document.getElementById('cafe-name').value.trim();
+      var err = document.getElementById('cafe-error');
+      if (total === 0 || !name) { err.classList.remove('hidden'); return; }
+      err.classList.add('hidden');
+      var no = 'BB-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('cafe-order-no').textContent = no + ' · ' + name;
+      document.getElementById('cafe-order-total').textContent = money(total) + ' · ' + document.getElementById('cafe-time').value;
+      document.getElementById('cafe-success').classList.remove('hidden');
+      cart = {}; renderCart();
+      document.getElementById('cafe-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  })();
+</script>
